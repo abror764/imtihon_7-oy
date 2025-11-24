@@ -12,7 +12,7 @@ import { Roles } from '../common/roles.decorator';
 @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
 @UseGuards(AuthGuard('jwt'), RolesGuard)
 export class TeachersController {
-  constructor(private service: TeachersService) {}
+  constructor(private service: TeachersService) { }
   @Post()
   @Roles('admin', 'staff')
   @UseInterceptors(FileInterceptor('photo', {

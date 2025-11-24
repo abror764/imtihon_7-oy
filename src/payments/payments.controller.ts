@@ -8,7 +8,7 @@ import { Roles } from '../common/roles.decorator';
 @UseGuards(AuthGuard('jwt'), RolesGuard)
 @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
 export class PaymentsController {
-  constructor(private service: PaymentsService) {}
+  constructor(private service: PaymentsService) { }
   @Post()
   @Roles('admin', 'staff')
   create(@Body() dto: CreatePaymentDto) {

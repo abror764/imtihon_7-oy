@@ -13,4 +13,4 @@ import { RolesGuard } from '../common/roles.guard';
   providers: [AttendanceService, RolesGuard],
   exports: [AttendanceService]
 })
-export class AttendanceModule {}
+export class AttendanceModule { }

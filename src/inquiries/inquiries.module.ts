@@ -11,4 +11,4 @@ import { RolesGuard } from '../common/roles.guard';
   providers: [InquiriesService, RolesGuard],
   exports: [InquiriesService]
 })
-export class InquiriesModule {}
+export class InquiriesModule { }

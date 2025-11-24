@@ -9,7 +9,7 @@ import { Roles } from '../common/roles.decorator';
 @UseGuards(AuthGuard('jwt'), RolesGuard)
 @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
 export class GroupsController {
-  constructor(private service: GroupsService) {}
+  constructor(private service: GroupsService) { }
   @Post()
   @Roles('admin', 'staff')
   create(@Body() dto: CreateGroupDto) {

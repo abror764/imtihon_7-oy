@@ -7,7 +7,7 @@ import { Student } from '../students/student.entity';
 import { Group } from '../groups/group.entity';
 @Injectable()
 export class PaymentsService {
-  constructor(@InjectRepository(Payment) private repo: Repository<Payment>, @InjectRepository(Student) private studentRepo: Repository<Student>, @InjectRepository(Group) private groupRepo: Repository<Group>) {}
+  constructor(@InjectRepository(Payment) private repo: Repository<Payment>, @InjectRepository(Student) private studentRepo: Repository<Student>, @InjectRepository(Group) private groupRepo: Repository<Group>) { }
   async create(dto: CreatePaymentDto) {
     const student = await this.studentRepo.findOne({ where: { id: dto.studentId } });
     const group = await this.groupRepo.findOne({ where: { id: dto.groupId } });

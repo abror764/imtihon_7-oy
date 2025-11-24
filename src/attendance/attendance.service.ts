@@ -7,7 +7,7 @@ import { Student } from '../students/student.entity';
 import { Group } from '../groups/group.entity';
 @Injectable()
 export class AttendanceService {
-  constructor(@InjectRepository(Attendance) private repo: Repository<Attendance>, @InjectRepository(Student) private studentRepo: Repository<Student>, @InjectRepository(Group) private groupRepo: Repository<Group>) {}
+  constructor(@InjectRepository(Attendance) private repo: Repository<Attendance>, @InjectRepository(Student) private studentRepo: Repository<Student>, @InjectRepository(Group) private groupRepo: Repository<Group>) { }
   async submit(dto: CreateAttendanceDto) {
     const group = await this.groupRepo.findOne({ where: { id: dto.groupId }, relations: ['students'] });
     if (!group) throw new NotFoundException();
@@ -17,7 +17,7 @@ export class AttendanceService {
     for (const s of students) {
       const present = presentIds.has(s.id);
       const rec = this.repo.create({ date: dto.date, group, student: s, present } as any);
-      records.push(rec);
+      const records: Attendance[] = [];
     }
     await this.repo.save(records);
     const absent = students.filter(s => !presentIds.has(s.id));

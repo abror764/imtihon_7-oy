@@ -13,4 +13,4 @@ import { RolesGuard } from '../common/roles.guard';
   providers: [DashboardService, RolesGuard],
   exports: [DashboardService]
 })
-export class DashboardModule {}
+export class DashboardModule { }

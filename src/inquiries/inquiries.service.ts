@@ -7,7 +7,7 @@ import { UpdateInquiryDto } from './dto/update-inquiry.dto';
 import { subDays } from 'date-fns';
 @Injectable()
 export class InquiriesService {
-  constructor(@InjectRepository(Inquiry) private repo: Repository<Inquiry>) {}
+  constructor(@InjectRepository(Inquiry) private repo: Repository<Inquiry>) { }
   async create(dto: CreateInquiryDto) {
     const i = this.repo.create(dto as any);
     return this.repo.save(i);

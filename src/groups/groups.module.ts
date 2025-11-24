@@ -14,4 +14,4 @@ import { RolesGuard } from '../common/roles.guard';
   providers: [GroupsService, RolesGuard],
   exports: [GroupsService]
 })
-export class GroupsModule {}
+export class GroupsModule { }

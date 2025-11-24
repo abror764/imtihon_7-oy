@@ -9,7 +9,7 @@ import { Roles } from '../common/roles.decorator';
 @UseGuards(AuthGuard('jwt'), RolesGuard)
 @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
 export class InquiriesController {
-  constructor(private service: InquiriesService) {}
+  constructor(private service: InquiriesService) { }
   @Post()
   @Roles('admin', 'staff')
   create(@Body() dto: CreateInquiryDto) {

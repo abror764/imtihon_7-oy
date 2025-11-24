@@ -13,4 +13,4 @@ import { RolesGuard } from '../common/roles.guard';
   providers: [PaymentsService, RolesGuard],
   exports: [PaymentsService]
 })
-export class PaymentsModule {}
+export class PaymentsModule { }

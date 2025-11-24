@@ -8,7 +8,7 @@ import { Roles } from '../common/roles.decorator';
 @UseGuards(AuthGuard('jwt'), RolesGuard)
 @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
 export class AttendanceController {
-  constructor(private service: AttendanceService) {}
+  constructor(private service: AttendanceService) { }
   @Post()
   @Roles('admin', 'staff')
   submit(@Body() dto: CreateAttendanceDto) {

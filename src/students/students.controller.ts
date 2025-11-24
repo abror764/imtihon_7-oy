@@ -8,11 +8,16 @@ import { UpdateStudentDto } from './dto/update-student.dto';
 import { AuthGuard } from '@nestjs/passport';
 import { RolesGuard } from '../common/roles.guard';
 import { Roles } from '../common/roles.decorator';
+import { Express } from 'express';
+import { File } from 'multer';
+
+
 @Controller('students')
 @UseGuards(AuthGuard('jwt'), RolesGuard)
 @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
 export class StudentsController {
-  constructor(private service: StudentsService) {}
+  constructor(private service: StudentsService) { }
+
   @Post()
   @Roles('admin', 'staff')
   @UseInterceptors(FileInterceptor('photo', {
@@ -21,20 +26,28 @@ export class StudentsController {
       filename: (_, file, cb) => cb(null, `${Date.now()}${extname(file.originalname)}`)
     })
   }))
-  create(@Body() dto: CreateStudentDto, @UploadedFile() photo: Express.Multer.File) {
+  create(@Body() dto: CreateStudentDto, @UploadedFile() photo: File) {
     const path = photo?.path;
     return this.service.create(dto, path);
   }
+
+
   @Get()
   @Roles('admin', 'staff')
-  findAll(@Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number, @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number, @Query('search') search?: string) {
+  findAll(
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+    @Query('search') search?: string
+  ) {
     return this.service.findAll(page, limit, search);
   }
+
   @Get(':id')
   @Roles('admin', 'staff')
   findOne(@Param('id') id: string) {
     return this.service.findOne(id);
   }
+
   @Put(':id')
   @Roles('admin', 'staff')
   @UseInterceptors(FileInterceptor('photo', {
@@ -43,10 +56,12 @@ export class StudentsController {
       filename: (_, file, cb) => cb(null, `${Date.now()}${extname(file.originalname)}`)
     })
   }))
-  update(@Param('id') id: string, @Body() dto: UpdateStudentDto, @UploadedFile() photo: Express.Multer.File) {
+  update(@Param('id') id: string, @Body() dto: UpdateStudentDto, @UploadedFile() photo: File) {
     const path = photo?.path;
     return this.service.update(id, dto, path);
   }
+
+
   @Delete(':id')
   @Roles('admin')
   remove(@Param('id') id: string) {

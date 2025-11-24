@@ -12,4 +12,4 @@ import { RolesGuard } from '../common/roles.guard';
   providers: [StudentsService, RolesGuard],
   exports: [StudentsService]
 })
-export class StudentsModule {}
+export class StudentsModule { }
